@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحه اتمام الطلبات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Aref Ruqaa', serif;
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.3rem;
+      color: #d4af37;
+      margin: 20px 0;
+    }
+
+    #orderForm {
+      background: #111;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      margin: 30px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    #orderForm input, #orderForm select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    #orderForm button {
+      background: #d4af37;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-family: 'Aref Ruqaa', serif;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #orderForm button:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: #444;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #d4af37;
+      color: #000;
+    }
+
+    /* مربع مراجعة البيانات */
+    #reviewBox {
+      background: #222;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px 0;
+      font-size: 1rem;
+      color: #d4af37;
+      text-align: right;
+      display: none;
+    }
+
+    /* مربع السعر التلقائي */
+    #priceDisplay {
+      background: #222;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 1rem;
+      color: #d4af37;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>إتمام الطلب</h1>
+
+  <div id="orderForm">
+    <h2>أدخل بياناتك لإتمام الطلب</h2>
+    <input type="text" id="name" placeholder="الاسم" required>
+    <input type="text" id="phone" placeholder="رقم متاح للاتصال" required>
+    <input type="text" id="address" placeholder="العنوان" required>
+    <select id="payment">
+      <option>فودافون كاش</option>
+      <option>انستا باي</option>
+      <option>دفع عند الاستلام</option>
+    </select>
+
+    <!-- عرض السعر التلقائي -->
+    <div id="priceDisplay"></div>
+
+    <button onclick="reviewOrder()">مراجعة البيانات والسعر</button>
+
+    <div id="reviewBox"></div>
+
+    <button id="sendBtn" style="display:none;" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+  </div>
+
+  <a href="index.html" class="back-btn">⬅ الرجوع للصفحة الرئيسية</a>
+
+  <script>
+    // التقاط بيانات المنتج من الرابط
+    const urlParams = new URLSearchParams(window.location.search);
+    const product = urlParams.get("product") || "غير محدد";
+    const price = urlParams.get("price") || "غير محدد";
+    const type = urlParams.get("type") || "عادي";
+
+    // عرض السعر مباشرة عند فتح الصفحة
+    const priceDisplay = document.getElementById("priceDisplay");
+    if(product !== "غير محدد" && price !== "غير محدد"){
+      priceDisplay.innerHTML = `💰 السعر الحالي للمنتج: ${price} ج.م`;
+    }
+
+    function reviewOrder() {
+      let name = document.getElementById("name").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let address = document.getElementById("address").value.trim();
+      let payment = document.getElementById("payment").value;
+
+      if(!name || !phone || !address){
+        alert("من فضلك املأ جميع البيانات قبل المراجعة ✅");
+        return;
+      }
+
+      const reviewBox = document.getElementById("reviewBox");
+      reviewBox.style.display = "block";
+      reviewBox.innerHTML = `
+        <strong>الرجاء مراجعة بيانات الطلب:</strong><br><br>
+        الاسم: ${name} <br>
+        رقم الاتصال: ${phone} <br>
+        العنوان: ${address} <br>
+        طريقة الدفع: ${payment} <br>
+        المنتج: ${product} (${type}) <br>
+        السعر: ${price} ج.م
+      `;
+
+      document.getElementById("sendBtn").style.display = "block";
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function sendOrder() {
+      let name = document.getElementById("name").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let address = document.getElementById("address").value.trim();
+      let payment = document.getElementById("payment").value;
+
+      let msg = `السلام عليكم ورحمة الله وبركاته 👋
+
+طلب جديد من الموقع:
+👤 الاسم: ${name}
+📞 رقم الاتصال: ${phone}
+📍 العنوان: ${address}
+💳 طريقة الدفع: ${payment}
+
+🛒 المنتج: ${product} (${type})
+💰 السعر: ${price} ج.م`;
+
+      window.open(`https://wa.me/201555627295?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>

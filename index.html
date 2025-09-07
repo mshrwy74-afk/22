@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Brand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Aref Ruqaa', serif;
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem;
+      color: #d4af37;
+      margin: 20px 0;
+    }
+
+    .product {
+      background: #111;
+      margin: 15px auto;
+      padding: 15px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .product img {
+      width: 150px;
+      border-radius: 10px;
+    }
+
+    .price {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #aaa;
+      margin-left: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #000;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      margin: 6px 4px;
+      transition: 0.3s;
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    .offers {
+      margin: 30px 0;
+      font-size: 1.3rem;
+      color: #d4af37;
+    }
+
+    .original-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      text-decoration: none;
+      color: #d4af37;
+      font-size: 18px;
+      border-radius: 5px;
+      width: 220px;
+      height: 45px;
+      border: 1px solid #d4af37;
+      position: relative;
+      transition: 0.3s;
+      overflow: hidden;
+      background-color: #000;
+      margin: 30px auto;
+    }
+
+    .original-button::before {
+      content: "NEW";
+      display: block;
+      font-size: 11px;
+      width: 60px;
+      text-align: center;
+      background-color: #d4af37;
+      color: #000;
+      padding: 7px 0 3px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate(-34%, -4px) rotate(-35deg);
+      transition: .3s;
+    }
+
+    .original-button:hover {
+      color: #000;
+      background-color: #d4af37;
+    }
+
+    .original-button:hover::before {
+      background-color: #000;
+      color: #d4af37;
+    }
+
+    #previewModal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #previewModal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+    }
+
+    #previewModal span {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .watermark {
+      margin: 40px 0 20px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .watermark a {
+      color: #00f;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Noir Brand</h1>
+
+  <!-- المنتجات -->
+  <div id="products"></div>
+
+  <!-- عروض -->
+  <div class="offers">
+    اشترى 2 وخد شحن مجاني 🚚 <br>
+    إرجاع خلال 24 ساعة من الاستلام ✅ <br>
+    المعاينة قبل الدفع 👕
+  </div>
+
+  <!-- زر الصفحة الخاصة -->
+  <a href="صفحه الرسومات الخاصه .html" class="original-button">اعمل التصميم الي ع مزاجك</a>
+
+  <!-- بوب أب المعاينة -->
+  <div id="previewModal">
+    <span onclick="closePreview()">&times;</span>
+    <img id="previewImg" src="">
+  </div>
+
+  <!-- العلامة المائية -->
+  <div class="watermark">
+    حابب تعمل موقع زي ده؟ <a href="موقعي.html">انقر هنا</a>
+  </div>
+
+  <script>
+    const totalProducts = 24;
+    const highPriceProducts = [5,7,8,9,10,11,12,13,14,15];
+    const productsDiv = document.getElementById("products");
+
+    for (let i = 1; i <= totalProducts; i++) {
+      const imgSrc = `t${i}.jpg`;
+      const img = new Image();
+      img.src = imgSrc;
+
+      img.onload = () => {
+        let price, type;
+
+        if (highPriceProducts.includes(i)) {
+          price = 425;
+          type = "تيشيرت طباعه وش وظهر";
+        } else if (i <= 9) {
+          price = 380;
+          type = "تيشيرت طباعه وش فقط";
+        } else {
+          price = 380;
+          type = "تيشيرت طباعه وش فقط";
+        }
+
+        productsDiv.innerHTML += `
+          <div class="product">
+            <img src="${imgSrc}" alt="تيشيرت ${i}">
+            <div class="price">
+              <span class="old-price">450 ج.م</span> ${price} ج.م
+            </div>
+            <a href="#" class="btn" onclick="previewImage('${imgSrc}')">معاينة</a>
+            <a href="tt.html?product=تيشيرت ${i}&price=${price}&type=${type}" class="btn">اطلب الآن</a>
+          </div>
+        `;
+      };
+
+      img.onerror = () => {
+        console.log(`الصورة ${imgSrc} مش موجودة، المنتج ${i} مش هيتعرض`);
+      };
+    }
+
+    function previewImage(src) {
+      document.getElementById("previewImg").src = src;
+      document.getElementById("previewModal").style.display = "flex";
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
